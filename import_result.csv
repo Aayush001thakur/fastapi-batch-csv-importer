@@ -1,0 +1,4 @@
+roll,name,email,class,Import Status
+abc,Akshay,Kumar@123,11-D,Failed: Roll must be numeric
+112,Subhash,Subh@123,8-C,Success
+113,Suman,Sum@123,7-C,Success

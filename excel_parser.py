@@ -17,3 +17,11 @@ def parse_uploaded_csv(file):
         students.append(row)
 
     return students
+    
+def generate_result_csv(data, file_path):
+    fieldnames = data[0].keys()
+
+    with open(file_path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(data)

@@ -9,6 +9,8 @@ def import_students(file_path):
 
     if valid_students:
         insert_multiple_students(valid_students)
+    if invalid_students:
+        insert_multiple_students(invalid_students)
 
     print("Import finished.")
     print("Valid:", len(valid_students))

@@ -18,12 +18,15 @@ def insert_multiple_students(students):
     cursor = conn.cursor()
 
     for student in students:
-        cursor.execute(
-            "INSERT INTO students (roll, name, email) VALUES (?, ?, ?)",
-            student["roll"],
-            student["name"],
-            student["email"]
-        )
+        try:
+            cursor.execute(
+                "INSERT INTO students (roll, name, email) VALUES (?, ?, ?)",
+                student["roll"],
+                student["name"],
+                student["email"],
+            )
+        except Exception as e:
+            student["Import Status"] = f"Failed: DB Error - {str(e)}"
 
     conn.commit()
     conn.close()
